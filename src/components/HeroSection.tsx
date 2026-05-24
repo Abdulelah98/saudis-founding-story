@@ -2,27 +2,42 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
 import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import heroVideo from "@/assets/hero-diriyah.mp4.asset.json";
+import heritageVideo from "@/assets/heritage-clip.mp4.asset.json";
+
+const clips = [heroVideo.url, heritageVideo.url];
 
 const HeroSection = () => {
   const { lang } = useLanguage();
   const t = content[lang].hero;
+  const [index, setIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.load();
+    v.play().catch(() => {});
+  }, [index]);
 
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <video
-          src={heroVideo.url}
+          ref={videoRef}
+          src={clips[index]}
           autoPlay
           muted
-          loop
           playsInline
+          onEnded={() => setIndex((i) => (i + 1) % clips.length)}
           className="h-full w-full object-cover"
-          aria-label="Diriyah heritage landscape"
+          aria-label="Saudi heritage montage"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent" />
       </div>
+
 
       <div className="relative z-10 container mx-auto px-6 text-center">
         <motion.div
