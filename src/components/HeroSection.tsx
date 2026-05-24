@@ -17,11 +17,11 @@ const HeroSection = () => {
           muted
           loop
           playsInline
+          preload="auto"
           className="h-full w-full object-cover"
           aria-label="Diriyah heritage landscape"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/80" />
       </div>
 
       <div className="relative z-10 container mx-auto px-6 text-center">
